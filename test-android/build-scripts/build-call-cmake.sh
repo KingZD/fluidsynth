@@ -26,6 +26,7 @@ source ./build-env.sh
 
 
     cmake -G "Unix Makefiles" \
+        -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
         -DCMAKE_MAKE_PROGRAM=make \
         -DCMAKE_TOOLCHAIN_FILE=$NDK/build/cmake/android.toolchain.cmake \
         -DCMAKE_BUILD_TYPE=RelWithDebInfo \

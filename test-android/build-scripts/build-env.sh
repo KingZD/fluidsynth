@@ -25,7 +25,8 @@ export DIST=$PWD/build-artifacts
 # Must be the same as $ANDROID_NDK_HOME see:
 # https://github.com/actions/virtual-environments/blob/main/images/linux/Ubuntu2004-README.md
 if [ -z "$NDK" ]; then
-export NDK=~/Android/Sdk/ndk/21.3.6528147
+#export NDK=~/Android/Sdk/ndk/21.3.6528147
+export NDK=/Users/zhangding/Library/Android/sdk/ndk/21.3.6528147
 fi
 
 # All the built binaries, libs and their headers will be installed here
@@ -33,7 +34,8 @@ export PREFIX=$DEV/opt/android
 
 # The path of standalone NDK toolchain
 # Refer to https://developer.android.com/ndk/guides/standalone_toolchain.html
-export NDK_TOOLCHAIN=$NDK/toolchains/llvm/prebuilt/linux-x86_64/
+#export NDK_TOOLCHAIN=$NDK/toolchains/llvm/prebuilt/linux-x86_64/
+export NDK_TOOLCHAIN=$NDK/toolchains/llvm/prebuilt/darwin-x86_64/
 
 # Dont mix up .pc files from your host and build target
 export PKG_CONFIG_PATH=$PREFIX/lib/pkgconfig
