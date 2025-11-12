@@ -5,6 +5,7 @@ export ICONV_VERSION=1.16
 export FFI_VERSION=dd5bd03075149d7cf8441875c1a344e8beb57dde
 export GETTEXT_VERSION=0.21
 #need to switch to meson build system to use a more recent version 
+#export GLIB_VERSION=2.58
 export GLIB_VERSION=2.58
 export GLIB_EXTRAVERSION=3
 export OBOE_VERSION=1.5.0
@@ -17,7 +18,7 @@ export OPUS_VERSION=1.3.1
 export FLAC_VERSION=27c615706cedd252a206dd77e3910dfa395dcc49
 
 export SCRIPTSDIR=$PWD
-export DEV=$PWD/android-build-root/$ANDROID_ABI_CMAKE
+export DEV=$PWD/hmos-build-root/$HMOS_ABI_PLATFORM
 export ARCHIVE_DIR=$PWD/archives
 export DIST=$PWD/build-artifacts
 
@@ -25,17 +26,20 @@ export DIST=$PWD/build-artifacts
 # Must be the same as $ANDROID_NDK_HOME see:
 # https://github.com/actions/virtual-environments/blob/main/images/linux/Ubuntu2004-README.md
 if [ -z "$NDK" ]; then
-#export NDK=~/Android/Sdk/ndk/21.3.6528147
-export NDK=/Users/zhangding/Library/Android/sdk/ndk/21.3.6528147
+export HM_NDK=/Users/zhangding/Library/Huawei/Sdk/20/native
+export HM_NDK_SYSTEM_ROOT_PARENT=/Users/zhangding/Library/Huawei/Sdk/20/native
+export OHOS_CMAKE=/Users/zhangding/Library/Huawei/Sdk/20/native/build-tools/cmake/bin/cmake
+export OHOS_CMAKE_CONFIG=/Users/zhangding/Library/Huawei/Sdk/20/native/build/cmake/ohos.toolchain.cmake
 fi
 
 # All the built binaries, libs and their headers will be installed here
-export PREFIX=$DEV/opt/android
+#export PREFIX=$DEV/opt/android
+export PREFIX=$DEV/opt/hmos
 
 # The path of standalone NDK toolchain
 # Refer to https://developer.android.com/ndk/guides/standalone_toolchain.html
 #export NDK_TOOLCHAIN=$NDK/toolchains/llvm/prebuilt/linux-x86_64/
-export NDK_TOOLCHAIN=$NDK/toolchains/llvm/prebuilt/darwin-x86_64/
+export NDK_TOOLCHAIN=$HM_NDK/llvm/
 
 # Dont mix up .pc files from your host and build target
 export PKG_CONFIG_PATH=$PREFIX/lib/pkgconfig
@@ -47,13 +51,13 @@ export PKG_CONFIG_LIBDIR=$PKG_CONFIG_PATH
 # its probably a bug of gettext, if posix_spawn is not available it replaces it with its own implementation. Autotools of gettext set HAVE_POSIX_SPAWN==0 (which is correct) but for some reason REPLACE_POSIX_SPAWN==0 (which is wrong, as it should be 1).
 # 
 # NOTE=API 24 is required because it provides fseeko() and ftello() required by libflac
-export ANDROID_API=24
+export HMOS_API=24
 
 # Tell configure what flags Android requires.
 # Turn Wimplicit-function-declaration into errors. Else autotools will be fooled when checking for available functions (that in fact are NOT available) and compilation will fail later on.
 # Also disable clangs integrated assembler, as the hand written assembly of libffi is not recognized by it, cf. https://crbug.com/801303
-export CFLAGS="-fPIE -fPIC -I$PREFIX/include --sysroot=$NDK_TOOLCHAIN/sysroot -I$NDK_TOOLCHAIN/sysroot/usr/include -Werror=implicit-function-declaration"
+export CFLAGS="-fPIE -Wno-int-conversion -fPIC -I$PREFIX/include --sysroot=$HM_NDK_SYSTEM_ROOT_PARENT/sysroot -I$HM_NDK_SYSTEM_ROOT_PARENT/sysroot/usr/include -Werror=implicit-function-declaration"
 export CXXFLAGS=$CFLAGS
 export CPPFLAGS=$CXXFLAGS
 
-export ARTIFACT_NAME=fluidsynth-android$ANDROID_API
+export ARTIFACT_NAME=fluidsynth-hmos$HMOS_API

@@ -6,7 +6,7 @@ mkdir -p $DEV
 
 # build
 
-#export ANDROID_ABI_CMAKE='armeabi-v7a'
+#export HMOS_ABI_CMAKE='armeabi-v7a'
 #./extract.sh || exit 1
 #export ARCH='arm'
 #export ANDROID_ARCH='armv7a'
@@ -15,16 +15,16 @@ mkdir -p $DEV
 #./build.sh || exit 1
 #echo "AUTOTOOLS_TARGET:$AUTOTOOLS_TARGET"
 
-export ANDROID_ABI_CMAKE='arm64-v8a'
+export HMOS_ABI_CMAKE=''
+export HMOS_ABI_PLATFORM='arm64-v8a'
 ./extract.sh || exit 1
-export ARCH='aarch64'
-export ANDROID_ARCH='aarch64'
-export ANDROID_TARGET_ABI=''
-export AUTOTOOLS_TARGET="$ARCH-none-linux-android"
+export HMOS_ARCH='aarch64'
+#这里使用-unknown-linux-android替代-unknown-linux-ohos标记，现在主流库暂未支持ohos宏定义
+export AUTOTOOLS_TARGET="$HMOS_ARCH-unknown-linux-android"
 ./build.sh || exit 1
 echo "AUTOTOOLS_TARGET:$AUTOTOOLS_TARGET"
 
-#export ANDROID_ABI_CMAKE='x86'
+#export HMOS_ABI_CMAKE='x86'
 #./extract.sh || exit 1
 #export ARCH='i686'
 #export ANDROID_ARCH='i686'
@@ -33,7 +33,7 @@ echo "AUTOTOOLS_TARGET:$AUTOTOOLS_TARGET"
 #./build.sh || exit 1
 #echo "AUTOTOOLS_TARGET:$AUTOTOOLS_TARGET"
 #
-#export ANDROID_ABI_CMAKE='x86_64'
+#export HMOS_ABI_CMAKE='x86_64'
 #./extract.sh || exit 1
 #export ARCH='x86_64'
 #export ANDROID_ARCH='x86_64'

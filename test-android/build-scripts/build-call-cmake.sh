@@ -14,8 +14,8 @@ source ./build-env.sh
 
     #set -ex
     pushd $parameters_sourceDir
-    mkdir -p build_$ANDROID_ABI_CMAKE
-    pushd build_$ANDROID_ABI_CMAKE
+    mkdir -p build_$HMOS_ABI_PLATFORM
+    pushd build_$HMOS_ABI_PLATFORM
     
     # Invoke cmake in the most correctest way I've could find while try and erroring:
     #
@@ -25,13 +25,13 @@ source ./build-env.sh
     # Watch out: Sometimes the flags are passed as ;-limited list!
 
 
-    cmake -G "Unix Makefiles" \
+    $OHOS_CMAKE -G "Unix Makefiles" \
         -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
         -DCMAKE_MAKE_PROGRAM=make \
-        -DCMAKE_TOOLCHAIN_FILE=$NDK/build/cmake/android.toolchain.cmake \
+        -DCMAKE_TOOLCHAIN_FILE=$OHOS_CMAKE_CONFIG \
         -DCMAKE_BUILD_TYPE=RelWithDebInfo \
         -DANDROID_NATIVE_API_LEVEL=$ANDROID_API \
-        -DANDROID_ABI=$ANDROID_ABI_CMAKE \
+        -DANDROID_ABI=$HMOS_ABI_CMAKE \
         -DANDROID_TOOLCHAIN=$CC \
         -DANDROID_NDK=$NDK \
         -DANDROID_COMPILER_FLAGS="${CFLAGS// /;}" \
